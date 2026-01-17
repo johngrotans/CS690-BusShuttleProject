@@ -31,9 +31,16 @@ public class DataManager {
         Loops[0].Stops.Add(Stops[3]);
         Loops[0].Stops.Add(Stops[4]);
 
+        // Add drivers section, read, store, and load from file
         Drivers = new List<Driver>();
-        Drivers.Add(new Driver("Huseyin Ergin"));
-        Drivers.Add(new Driver("Jane Doe"));
+        var driversFileContent = File.ReadAllLines("drivers.txt");
+
+        foreach(var driverName in driversFileContent) {
+            Drivers.Add(new Driver(driverName));
+        }
+
+        //Drivers.Add(new Driver("Huseyin Ergin"));
+        //Drivers.Add(new Driver("Jane Doe"));
 
         PassengerData = new List<PassengerData>();
 
@@ -77,5 +84,23 @@ public class DataManager {
     public void RemoveStop(Stop stop) {
         Stops.Remove(stop);
         SynchronizeStops();
+    }
+
+    // New driver method copying stop method
+    public void SynchronizeDrivers() {
+        File.Delete("drivers.txt");
+        foreach(var driver in Drivers) {
+            File.AppendAllText("drivers.txt",driver.Name+Environment.NewLine);
+        }
+    }
+
+    public void AddDriver(Driver driver) {
+        Drivers.Add(driver);
+        SynchronizeDrivers();
+    }
+
+    public void RemoveDriver(Driver driver) {
+        Drivers.Remove(driver);
+        SynchronizeDrivers();
     }
 }
