@@ -98,13 +98,23 @@ public class ConsoleUI {
                     var newDriverName = AnsiConsole.Prompt(new TextPrompt<string>("Enter new driver name:"));
                     dataManager.AddDriver(new Driver(newDriverName));
                 } else if(command=="delete driver") {
-
+                    Driver selectedDriver = AnsiConsole.Prompt(
+				            new SelectionPrompt<Driver>()
+				                .Title("Select a driver")
+				                .AddChoices(dataManager.Drivers));
+                    dataManager.RemoveDriver(selectedDriver);
                 } else if(command=="list drivers") {
+                    var table = new Table();
 
+                    table.AddColumn("Driver Name");
+
+                    foreach(var driver in dataManager.Drivers) {
+                        table.AddRow(driver.Name);
+                    }
+                    AnsiConsole.Write(table);
                 }
 
             } while(command!="end");
-
         }
     }
 
